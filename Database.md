@@ -76,16 +76,103 @@ Contains data for planets, systems, tiles etc. Largest database of the three.
 | build_4 | Foreign Key | INT | FALSE | FALSE | references building table |
 
 ### buildings
+| Column Name  | Key | Data Type | Not Null | Unique | Comment | 
+| --- | --- | --- | --- | --- | --- | 
+| build_id | Primary Key | INT | TRUE | TRUE | |
+| name | | VARCHAR(45) | TRUE | FALSE | |
+| desc | | VARCHAR(256) | FALSE | FALSE | |
+| benefit_40k | | VARCHAR(512) | FALSE | FALSE | |
+| benefit_kt | | VARCHAR(512) | FALSE | FALSE | |
+| benefit_bfg | | VARCHAR(512) | FALSE | FALSE | |
+| benefit_ai | | VARCHAR(512) | FALSE | FALSE | |
+| benefit_epic | | VARCHAR(512) | FALSE | FALSE | |
+| benefit_apoc | | VARCHAR(512) | FALSE | FALSE | |
+| benefit_system | | VARCHAR(512) | FALSE | FALSE | |
+
 ### faction
+| Column Name  | Key | Data Type | Not Null | Unique | Comment | 
+| --- | --- | --- | --- | --- | --- | 
+| facid | Primary Key | INT | TRUE | TRUE | |
+| name | | VARCHAR(45) | TRUE | FALSE | |
+| home_system | Foreign Key | INT | FALSE | FALSE | References system table |
+| desc | | MEDIUMTEXT | FALSE | FALSE | FALSE |
+
 ### gravity
+| Column Name  | Key | Data Type | Not Null | Unique | Comment | 
+| --- | --- | --- | --- | --- | --- | 
+| gravid | Primary Key | INT | TRUE | TRUE | |
+| name | | VARCHAR(45) | TRUE | TRUE | |
+| desc | | VARCHAR(256) | TRUE | FALSE | |
+
 ### habitability
+| Column Name  | Key | Data Type | Not Null | Unique | Comment | 
+| --- | --- | --- | --- | --- | --- | 
+| habitability | Primary Key | INT | TRUE | TRUE | |
+| name | | VARCHAR(45) | TRUE | TRUE | |
+
 ### mine_on_tile
+| Column Name  | Key | Data Type | Not Null | Unique | Comment | 
+| --- | --- | --- | --- | --- | --- | 
+| tileid| Foreign Key | INT | TRUE | FALSE | References tile table |
+| facid | Foreign Key | INT | TRUE | FALSE | References faction table |
+
 ### moons
+| Column Name  | Key | Data Type | Not Null | Unique | Comment | 
+| --- | --- | --- | --- | --- | --- | 
+| planet_planetid | Foreign Key | INT | TRUE | FALSE | References planet table |
+| moon_planetid | Foreign Key | INT | TRUE | FALSE | References planet table |
+
 ### planet
+| Column Name  | Key | Data Type | Not Null | Unique | Comment | 
+| --- | --- | --- | --- | --- | --- | 
+| planid | Primary Key | INT | TRUE | TRUE | |
+| sysid | Foreign Key | INT | TRUE | FALSE | References system table |
+| name | | VARCHAR(45) | TRUE | TRUE | |
+| sys_index | | INT | TRUE | FALSE | If lower than 0 (>0) number indicates a star |
+| gravid | Foreign Key | INT | TRUE | FALSE | Refernces gravity table |
+| atmosphereid| Foreign Key | INT | TRUE | FALSE | Refernces atmosphere table |
+| habitability | Foreign Key | INT | TRUE | FALSE | Refernces habitability table |
+| desc | | VARCHAR(256) | FALSE | FALSE | |
+| note_1 | | VARCHAR(64) | FALSE | FALSE | |
+| note_2 | | VARCHAR(64) | FALSE | FALSE | |
+
 ### planettrait
+| Column Name  | Key | Data Type | Not Null | Unique | Comment | 
+| --- | --- | --- | --- | --- | --- | 
+| planettraitid | Primary Key | INT | TRUE | TRUE | |
+| name | | VARCHAR(45) | TRUE | TRUE | |
+| desc | | MEDIUMTEXT | FALSE | FALSE | |
+| trait_1 | | MEDIUMTEXT | FALSE | FALSE | |
+| trait_2 | | MEDIUMTEXT | FALSE | FALSE | |
+| trait_3 | | MEDIUMTEXT | FALSE | FALSE | |
+| trait_4 | | MEDIUMTEXT | FALSE | FALSE | |
+| trait_5 | | MEDIUMTEXT | FALSE | FALSE | |
+| trait_6 | | MEDIUMTEXT | FALSE | FALSE | |
+| trait_7 | | MEDIUMTEXT | FALSE | FALSE | |
+| kt_trait_1 | | MEDIUMTEXT | FALSE | FALSE | |
+| kt_trait_2 | | MEDIUMTEXT | FALSE | FALSE | |
+
+
 ### resource on planet
+| Column Name  | Key | Data Type | Not Null | Unique | Comment | 
+| --- | --- | --- | --- | --- | --- | 
+| resource_id | Foreign Key | INT | TRUE | FALSE | References resources table |
+| planid | Foreign Key | INT | TRUE | FALSE | References planet table |
+
 ### resources
+| Column Name  | Key | Data Type | Not Null | Unique | Comment | 
+| --- | --- | --- | --- | --- | --- | 
+| resource_id | Primary Key | INT | TRUE | FALSE | |
+| name | | VARCHAR(45) | FALSE | FALSE | |
+| desc | | VARCHAR(256) | FALSE | FALSE | |
+
+
 ### scouted
+| Column Name  | Key | Data Type | Not Null | Unique | Comment | 
+| --- | --- | --- | --- | --- | --- | 
+| tileid| Foreign Key | INT | TRUE | FALSE | References tile table |
+| facid | Foreign Key | INT | TRUE | FALSE | References faction table |
+
 ### sysbonus
 ### systems_bonus
 ### tiles
