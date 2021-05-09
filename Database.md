@@ -170,9 +170,37 @@ Contains data for planets, systems, tiles etc. Largest database of the three.
 ### scouted
 | Column Name  | Key | Data Type | Not Null | Unique | Comment | 
 | --- | --- | --- | --- | --- | --- | 
-| tileid| Foreign Key | INT | TRUE | FALSE | References tile table |
+| tileid | Foreign Key | INT | TRUE | FALSE | References tile table |
 | facid | Foreign Key | INT | TRUE | FALSE | References faction table |
 
 ### sysbonus
+| Column Name  | Key | Data Type | Not Null | Unique | Comment | 
+| --- | --- | --- | --- | --- | --- | 
+| sysbonusid | Primary Key | INT | TRUE | TRUE | |
+| name | | VARCHAR(45) | FALSE | FALSE | |
+| desc | | VARCHAR(256) | FALSE | FALSE | |
+
 ### systems_bonus
+| Column Name  | Key | Data Type | Not Null | Unique | Comment | 
+| --- | --- | --- | --- | --- | --- | 
+| sysid | Foreign Key | INT | TRUE | FALSE | References system table |
+| systembonusid | Foreign Key | INT | TRUE | FALSE | References sysbonus table |
+
 ### tiles
+
+| Column Name  | Key | Data Type | Not Null | Unique | Comment | 
+| --- | --- | --- | --- | --- | --- | 
+| tileid | Primary Key | INT | TRUE | TRUE | 
+| planetid | Foreign Key | INT | TRUE | FALSE | References planets table | 
+| facid | Foreign Key | INT | FALSE | FALSE | Refernces faction table |
+| tilenr | | INT | TRUE | FALSE | | 
+| forts | | INT | TRUE | FALSE | |
+| reinforce | | BIT(1) | TRUE | FALSE | boolean |
+| build_1 | Foreign Key | INT | FALSE | FALSE | references building table |
+| build_2 | Foreign Key | INT | FALSE | FALSE | references building table |
+| build_3 | Foreign Key | INT | FALSE | FALSE | references building table |
+| build_4 | Foreign Key | INT | FALSE | FALSE | references building table |
+| exists | | BIT(1) | TRUE | FALSE | boolean |
+| resource_id | Foreign Key | INT | FALSE | FALSE | | 
+
+sysid and tilenr are in combination unique!
