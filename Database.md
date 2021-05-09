@@ -204,3 +204,9 @@ Contains data for planets, systems, tiles etc. Largest database of the three.
 | resource_id | Foreign Key | INT | FALSE | FALSE | | 
 
 sysid and tilenr are in combination unique!
+
+### trait_on_planet
+| Column Name  | Key | Data Type | Not Null | Unique | Comment | 
+| --- | --- | --- | --- | --- | --- | 
+| planetid | Foreign Key | INT | TRUE | FALSE | Refernces planet table  | 
+| planettraitid | Foreign Key | INT | TRUE | FALSE | Refernces planettrait table |
