@@ -8,6 +8,9 @@ The GKNL database consists of three databases
 
 Responsible for the database is **Anmia**
 
+Primary keys for Factions etc are uniform in all 3 databases
+When foreign keys only reference within the database they are within
+
 ## Changes
 All changes to the database are communicated in advance. The exact time depends on the scope of the change and urgency.
 
@@ -52,7 +55,26 @@ Used to keep track of fp earned in systems for factions
 Contains data for planets, systems, tiles etc. Largest database of the three.
 
 ### atmosphere
+| Column Name  | Key | Data Type | Not Null | Unique | Comment | 
+| --- | --- | --- | --- | --- | --- | 
+| atmosphereid | Primary Key | INT | TRUE | TRUE | |
+| name |  | VARCHAR(45) | TRUE | FALSE |  |
+| desc | | VARCHAR(256) | TRUE | FALSE | | 
+
 ### bids
+| Column Name  | Key | Data Type | Not Null | Unique | Comment | 
+| --- | --- | --- | --- | --- | --- | 
+| tileid | Foreign Key | INT | TRUE | FALSE| References tile table |
+| facid | Foreign Key | INT | TRUE | FALSE | References faction table |
+| forts | | INT | FALSE | FALSE | |
+| reinforce | | BIT(1) | TRUE | FALSE | boolean |
+| date | | DATETIME | TRUE | FALSE | Is set autmatically on insert |
+| scout | | BITE(1) | FALSE | FALSE | boolean |
+| build_1 | Foreign Key | INT | FALSE | FALSE | references building table |
+| build_2 | Foreign Key | INT | FALSE | FALSE | references building table |
+| build_3 | Foreign Key | INT | FALSE | FALSE | references building table |
+| build_4 | Foreign Key | INT | FALSE | FALSE | references building table |
+
 ### buildings
 ### faction
 ### gravity
