@@ -73,7 +73,7 @@ Contains data for planets, systems, tiles etc. Largest database of the three.
 | build_1 | Foreign Key | INT | FALSE | FALSE | references building table |
 | build_2 | Foreign Key | INT | FALSE | FALSE | references building table |
 | build_3 | Foreign Key | INT | FALSE | FALSE | references building table |
-| build_4 | Foreign Key | INT | FALSE | FALSE | references building table |
+| mine | Foreign Key | BIT(1) | FALSE | FALSE | references building table |
 
 ### buildings
 | Column Name  | Key | Data Type | Not Null | Unique | Comment | 
@@ -199,7 +199,6 @@ Contains data for planets, systems, tiles etc. Largest database of the three.
 | build_1 | Foreign Key | INT | FALSE | FALSE | references building table |
 | build_2 | Foreign Key | INT | FALSE | FALSE | references building table |
 | build_3 | Foreign Key | INT | FALSE | FALSE | references building table |
-| build_4 | Foreign Key | INT | FALSE | FALSE | references building table |
 | exists | | BIT(1) | TRUE | FALSE | boolean |
 | resource_id | Foreign Key | INT | FALSE | FALSE | | 
 
