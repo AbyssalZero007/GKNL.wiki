@@ -29,8 +29,24 @@ This database contains player related data.
 Used to keep track of fp earned in systems for factions
 
 ### faction
+| Column Name  | Key | Data Type | Not Null | Unique | Comment | 
+| --- | --- | --- | --- | --- | --- | 
+| facid | Primary key | INT | TRUE | TRUE |  |
+| name |  | VARCHAR(45) | TRUE | TRUE |  |
+
 ### system
+| Column Name  | Key | Data Type | Not Null | Unique | Comment | 
+| --- | --- | --- | --- | --- | --- | 
+| sysid | Primary Key | INT | TRUE | TRUE | |
+| name |  | VARCHAR(45) | TRUE | TRUE |  |
+
 ### faction_fp_in_system
+| Column Name  | Key | Data Type | Not Null | Unique | Comment | 
+| --- | --- | --- | --- | --- | --- | 
+| facid | Foreign Key | INT | TRUE | FALSE | References faction table |
+| sysid | Foreign Key | INT | TRUE | FALSE | References system table |
+| fp | Foreign Key | INT | TRUE | FALSE |  |
+| facid | Foreign Key | DATETIME | TRUE | FALSE | Auto generates timestamp on insert! |
 
 ## Map
 Contains data for planets, systems, tiles etc. Largest database of the three.
