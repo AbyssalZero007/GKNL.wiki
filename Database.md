@@ -191,7 +191,7 @@ Contains data for planets, systems, tiles etc. Largest database of the three.
 | Column Name  | Key | Data Type | Not Null | Unique | Comment | 
 | --- | --- | --- | --- | --- | --- | 
 | tileid | Primary Key | INT | TRUE | TRUE | 
-| planetid | Foreign Key | INT | TRUE | FALSE | References planets table | 
+| planid | Foreign Key | INT | TRUE | FALSE | References planets table | 
 | facid | Foreign Key | INT | FALSE | FALSE | Refernces faction table |
 | tilenr | | INT | TRUE | FALSE | | 
 | forts | | INT | TRUE | FALSE | |
