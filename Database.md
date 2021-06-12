@@ -35,27 +35,73 @@ This database contains player related data.
 | name |  | VARCHAR(45) | TRUE | FALSE |  |
 
 ### roles_on_player
+Values in table are unique in combination
 | Column Name  | Key | Data Type | Not Null | Unique | Comment | 
 | --- | --- | --- | --- | --- | --- | 
-| pid | Foreign key | INT | TRUE | FALSE | Values in table are unique in combination |
-| roleid | Foreign key | INT | TRUE | FALSE |  |
+| pid | Foreign key | INT | TRUE | FALSE | References player table  |
+| roleid | Foreign key | INT | TRUE | FALSE | References roles table |
 
 ### roster
 | Column Name  | Key | Data Type | Not Null | Unique | Comment | 
 | --- | --- | --- | --- | --- | --- | 
 | rosterid | Primary key | INT | TRUE | TRUE |  |
-| pid | Foreign key | INT | TRUE | TRUE |  |
-| facid | Foreign key | INT | TRUE | TRUE |  |
+| pid | Foreign key | INT | TRUE | FALSE | References player table |
+| facid | Foreign key | INT | TRUE | FALSE | References faction table |
 | name |  | VARCHAR(45) | TRUE | FALSE |  |
 | bp |  | INTVARCHAR(45) | TRUE | FALSE |  |
 
 ### login
+| Column Name  | Key | Data Type | Not Null | Unique | Comment | 
+| --- | --- | --- | --- | --- | --- | 
+| username | | VARCHAR(64) | TRUE | TRUE |  |
+| pw |  | VARCHAR(128) | TRUE | FALSE |  |
+| pid | Foreign key | INT | TRUE | TRUE | References player table |
+
 ### unit
+| Column Name  | Key | Data Type | Not Null | Unique | Comment | 
+| --- | --- | --- | --- | --- | --- | 
+| unitid | Primary key  | INT | TRUE | TRUE |  |
+| rosterid | Foreign key | INT | TRUE | FALSE | References roster table |
+| name |  | Varchar(128) | TRUE | FALSE |  |
+| datasheet |  | Varchar(128) | TRUE | FALSE |  |
+| pl |  | INT | TRUE | FALSE |  |
+| type | Foreign key | INT | TRUE | FALSE | Refers to what scars and battle honours the unit takes |
+
+
 ### battle_report
 ### battle_honours
+| Column Name  | Key | Data Type | Not Null | Unique | Comment | 
+| --- | --- | --- | --- | --- | --- | 
+| bhid | Primary key  | INT | TRUE | TRUE |  |
+| name |  | Varchar(45) | TRUE | FALSE |  |
+| type | Foreign key | INT | TRUE | FALSE | References bh_type table |
+
 ### scars
+| Column Name  | Key | Data Type | Not Null | Unique | Comment | 
+| --- | --- | --- | --- | --- | --- | 
+| scarid | Primary key  | INT | TRUE | TRUE |  |
+| name |  | Varchar(45) | TRUE | FALSE |  |
+| type | Foreign key | INT | TRUE | FALSE | References bh_type table |
+
 ### bh_on_unit
+Values in table are unique in combination
+| Column Name  | Key | Data Type | Not Null | Unique | Comment | 
+| --- | --- | --- | --- | --- | --- | 
+| bhid | Foreign key  | INT | TRUE | FALSE | References battle_honours table |
+| unitid | Foreign key  | INT | TRUE | FALSE | References unit table  |
+
 ### scar_on_unit
+Values in table are unique in combination
+| Column Name  | Key | Data Type | Not Null | Unique | Comment | 
+| --- | --- | --- | --- | --- | --- | 
+| scarid | Foreign key  | INT | TRUE | FALSE | References scars table |
+| unitid | Foreign key  | INT | TRUE | FALSE | References unit table |
+
+### bh_type
+| Column Name  | Key | Data Type | Not Null | Unique | Comment | 
+| --- | --- | --- | --- | --- | --- | 
+| typeid | Primary key  | INT | TRUE | FALSE | References scars table |
+| name |  | Varchar(45) | TRUE | FALSE |  |
 
 ## FP
 Used to keep track of fp earned in systems for factions
