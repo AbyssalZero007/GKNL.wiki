@@ -17,9 +17,38 @@ All changes to the database are communicated in advance. The exact time depends 
 ## Player
 This database contains player related data. 
 ### player
+| Column Name  | Key | Data Type | Not Null | Unique | Comment | 
+| --- | --- | --- | --- | --- | --- | 
+| pid | Primary key | INT | TRUE | TRUE |  |
+| name |  | VARCHAR(45) | TRUE | TRUE |  |
+
 ### faction
+| Column Name  | Key | Data Type | Not Null | Unique | Comment | 
+| --- | --- | --- | --- | --- | --- | 
+| facid | Primary key | INT | TRUE | TRUE |  |
+| name |  | VARCHAR(45) | TRUE | FALSE |  |
+
 ### roles
+| Column Name  | Key | Data Type | Not Null | Unique | Comment | 
+| --- | --- | --- | --- | --- | --- | 
+| roleid | Primary key | INT | TRUE | TRUE |  |
+| name |  | VARCHAR(45) | TRUE | FALSE |  |
+
+### roles_on_player
+| Column Name  | Key | Data Type | Not Null | Unique | Comment | 
+| --- | --- | --- | --- | --- | --- | 
+| pid | Foreign key | INT | TRUE | FALSE | Values in table are unique in combination |
+| roleid | Foreign key | INT | TRUE | FALSE |  |
+
 ### roster
+| Column Name  | Key | Data Type | Not Null | Unique | Comment | 
+| --- | --- | --- | --- | --- | --- | 
+| rosterid | Primary key | INT | TRUE | TRUE |  |
+| pid | Foreign key | INT | TRUE | TRUE |  |
+| facid | Foreign key | INT | TRUE | TRUE |  |
+| name |  | VARCHAR(45) | TRUE | FALSE |  |
+| bp |  | INTVARCHAR(45) | TRUE | FALSE |  |
+
 ### login
 ### unit
 ### battle_report
